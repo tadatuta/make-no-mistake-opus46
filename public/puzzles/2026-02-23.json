@@ -1,0 +1,71 @@
+{
+    "date": "2026-02-23",
+    "day": 1,
+    "questions": [
+        {
+            "id": "q1",
+            "language": "javascript",
+            "code": "const a = {};\nconst b = { key: 'b' };\nconst c = { key: 'c' };\n\na[b] = 123;\na[c] = 456;\n\nconsole.log(a[b]);",
+            "options": [
+                "123",
+                "456",
+                "undefined",
+                "Error"
+            ],
+            "correct": 1,
+            "explanation": "When objects are used as keys, they're converted to the string '[object Object]'. Both b and c become the same key, so the second assignment (456) overwrites the first."
+        },
+        {
+            "id": "q2",
+            "language": "python",
+            "code": "def f(x, arr=[]):\n    arr.append(x)\n    return arr\n\nprint(f(1))\nprint(f(2))\nprint(f(3))",
+            "options": [
+                "[1]\\n[2]\\n[3]",
+                "[1]\\n[1, 2]\\n[1, 2, 3]",
+                "Error",
+                "[1, 2, 3]\\n[1, 2, 3]\\n[1, 2, 3]"
+            ],
+            "correct": 1,
+            "explanation": "Default mutable arguments in Python are shared across calls. The list `arr` is created once when the function is defined. Each call mutates the same list, so it accumulates values: [1], then [1,2], then [1,2,3]."
+        },
+        {
+            "id": "q3",
+            "language": "typescript",
+            "code": "const arr = [1, 2, 3, 4, 5];\nconst result = arr.filter(Boolean)\n                  .map(x => x * 2)\n                  .reduce((a, b) => a + b, 0);\n\nconsole.log(result);",
+            "options": [
+                "15",
+                "30",
+                "0",
+                "Error"
+            ],
+            "correct": 1,
+            "explanation": "All values are truthy so filter(Boolean) keeps all elements → [1,2,3,4,5]. Then map doubles each → [2,4,6,8,10]. Finally reduce sums them: 2+4+6+8+10 = 30."
+        },
+        {
+            "id": "q4",
+            "language": "javascript",
+            "code": "let x = 1;\n\nfunction foo() {\n  console.log(x);\n  let x = 2;\n}\n\nfoo();",
+            "options": [
+                "1",
+                "2",
+                "undefined",
+                "ReferenceError"
+            ],
+            "correct": 3,
+            "explanation": "The `let x = 2` declaration creates a Temporal Dead Zone (TDZ) from the start of the function scope. Accessing x before its declaration throws a ReferenceError, even though there's an x in the outer scope."
+        },
+        {
+            "id": "q5",
+            "language": "python",
+            "code": "x = [1, 2, 3]\nprint(x * 2)",
+            "options": [
+                "[2, 4, 6]",
+                "[1, 2, 3, 1, 2, 3]",
+                "Error",
+                "6"
+            ],
+            "correct": 1,
+            "explanation": "In Python, multiplying a list by an integer repeats the list. So [1,2,3] * 2 creates [1,2,3,1,2,3]. This is different from element-wise multiplication (which would require NumPy)."
+        }
+    ]
+}

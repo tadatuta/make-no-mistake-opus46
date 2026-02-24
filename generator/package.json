@@ -1,0 +1,9 @@
+{
+    "name": "wtfjs-generator",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "@google/genai": "^1.0.0",
+        "dotenv": "^16.4.0"
+    }
+}
